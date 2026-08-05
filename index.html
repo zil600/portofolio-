@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zil Mizuno | Web Developer & Cybersecurity</title>
+    <meta name="description" content="Portofolio Resmi Zil Mizuno - Jasa Pembuatan Website & Audit Keamanan Sistem (Cybersecurity).">
+    <meta property="og:title" content="Zil Mizuno | Web Developer & Cybersecurity">
+    <meta property="og:description" content="Membangun website modern dan mengamankan aset digital Anda.">
+    <meta property="og:type" content="website">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="./index.html" class="nav-logo">ZIL<span class="accent">_MIZUNO</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="./index.html" class="nav-link active">Home</a>
+                <a href="./services.html" class="nav-link">Services</a>
+                <a href="./pricing.html" class="nav-link">Pricing</a>
+                <a href="./projects.html" class="nav-link">Projects</a>
+                <a href="./contact.html" class="nav-link">Contact</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-sun"></i></button>
+                <span id="navAccountArea" class="nav-account"></span>
+            </div>
+            <div class="hamburger" id="hamburgerMenu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section reveal">
+        <div class="hero-content">
+            <div class="terminal-header">SYSTEM STATUS: ONLINE</div>
+            <h1 class="hero-title">Halo, saya <span id="typingEffect" class="accent"></span><span class="cursor">_</span></h1>
+            <p class="hero-tagline">Web Developer | Cybersecurity Specialist</p>
+            <p class="hero-desc">Saya membangun website modern dan melindungi sistem digital Anda. Dari landing page hingga penetration testing - solusi digital aman dan profesional.</p>
+            
+            <div class="hero-cta">
+                <a href="./services.html" class="btn btn-primary"><i class="fas fa-code"></i> Lihat Layanan</a>
+                <a href="./contact.html" class="btn btn-secondary"><i class="fas fa-envelope"></i> Hubungi Saya</a>
+                <button id="cvBtn" class="btn btn-danger"><i class="fas fa-download"></i> Download CV</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section reveal">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 class="stat-number" data-target="50">0</h3>
+                <p class="stat-label">Website Dibuat</p>
+            </div>
+            <div class="stat-card">
+                <h3 class="stat-number" data-target="100">0</h3>
+                <p class="stat-label">Bug Ditemukan</p>
+            </div>
+            <div class="stat-card">
+                <h3 class="stat-number" data-target="5">0</h3>
+                <p class="stat-label">Tahun Pengalaman</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section reveal">
+        <div class="terminal-box">
+            <div class="terminal-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="terminal-title">bash - anonymous@zil-mizuno</span>
+            </div>
+            <div class="terminal-body">
+                <p class="command">> whoami</p>
+                <p class="response">Zil Mizuno - Developer dan security enthusiast dengan pengalaman membangun website responsif dan melakukan audit keamanan. Spesialisasi: Web Development, Penetration Testing, Malware Analysis.</p>
+                <p class="command">> skills --list</p>
+                <p class="response highlight">HTML5 | CSS3 | JavaScript | Python | Kali Linux | Burp Suite | Metasploit | OWASP</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="cvModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 class="accent"><i class="fas fa-info-circle"></i> Status Dokumen</h3>
+            <p>CV akan segera tersedia untuk diunduh. Silakan hubungi saya langsung via halaman Kontak untuk request profil CV terbaru.</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Zil Mizuno. All rights reserved.</p>
+            <p class="sub-footer">Built with code and coffee. <span id="visitorBox">Visitor: <span id="visitorCount">1</span></span></p>
+            <div class="footer-socials">
+                <a href="#" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="toggleMatrixBtn" class="matrix-toggle-btn" title="Toggle Matrix Effect"><i class="fas fa-terminal"></i></button>
+
+    <script src="./auth.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>

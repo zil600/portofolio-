@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarif Layanan | Zil Mizuno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="./index.html" class="nav-logo">ZIL<span class="accent">_MIZUNO</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./services.html" class="nav-link">Services</a>
+                <a href="./pricing.html" class="nav-link active">Pricing</a>
+                <a href="./projects.html" class="nav-link">Projects</a>
+                <a href="./contact.html" class="nav-link">Contact</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-sun"></i></button>
+                <span id="navAccountArea" class="nav-account"></span>
+            </div>
+            <div class="hamburger" id="hamburgerMenu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-section reveal">
+        <h2 class="section-title">> TARIF <span class="accent">LAYANAN</span></h2>
+        
+        <div class="toggle-container">
+            <span class="toggle-label id="webLabel" class="active">Web Dev</span>
+            <label class="switch">
+                <input type="checkbox" id="pricingToggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="toggle-label" id="cyberLabel">Cybersecurity</span>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid">
+            </div>
+
+        <div class="faq-section">
+            <h3 class="faq-title">> FREQUENTLY ASKED QUESTIONS</h3>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header">Berapa lama pengerjaan website? <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Rata-rata memakan waktu 7-14 hari kerja tergantung kompleksitas fitur dan kesiapan materi konten Anda.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header">Apakah saya mendapat laporan tertulis untuk Pentest? <i class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Ya, Anda akan mendapatkan file PDF laporan resmi berisi temuan celah keamanan (Vulnerability), tingkat risiko, beserta saran perbaikannya (Remediasi).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Konfirmasi Pesanan (khusus Pengguna yang sudah login) -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeOrderModal">&times;</span>
+            <h3 class="accent"><i class="fas fa-cart-shopping"></i> Konfirmasi Pesanan</h3>
+            <p id="orderPackageInfo" class="margin-bottom-1"></p>
+            <div class="form-group">
+                <label for="orderNotes">Catatan Tambahan (opsional)</label>
+                <textarea id="orderNotes" rows="3" placeholder="Contoh: butuh selesai sebelum akhir bulan..."></textarea>
+            </div>
+            <button id="confirmOrderBtn" class="btn btn-primary btn-block"><i class="fas fa-check"></i> Kirim Pesanan</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Zil Mizuno. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./auth.js"></script>
+    <script src="./script.js"></script>
+    <script src="./pricing-order.js"></script>
+</body>
+</html>

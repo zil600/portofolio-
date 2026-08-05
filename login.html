@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Zil Mizuno</title>
+    <meta name="description" content="Halaman login untuk Pengguna dan Admin - Portofolio Zil Mizuno.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./login-style.css">
+</head>
+<body>
+
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="./index.html" class="nav-logo">ZIL<span class="accent">_MIZUNO</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="./index.html" class="nav-link"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-sun"></i></button>
+            </div>
+            <div class="hamburger" id="hamburgerMenu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="auth-section reveal">
+        <div class="auth-box">
+
+            <div class="terminal-header text-center">SECURE ACCESS PORTAL</div>
+            <h2 class="section-title text-center">> SILAKAN <span class="accent">LOGIN</span></h2>
+
+            <!-- Pemilih Role: Pengguna / Admin -->
+            <div class="role-switch">
+                <button class="role-btn active" data-role="user"><i class="fas fa-user"></i> Pengguna</button>
+                <button class="role-btn" data-role="admin"><i class="fas fa-user-shield"></i> Admin</button>
+            </div>
+
+            <div id="authMessage" class="auth-message hidden"></div>
+
+            <!-- ===================== PANEL PENGGUNA ===================== -->
+            <div id="panelUser" class="role-panel active">
+
+                <div class="mode-switch">
+                    <button class="mode-btn active" data-mode="login">Masuk</button>
+                    <button class="mode-btn" data-mode="register">Daftar Akun</button>
+                </div>
+
+                <!-- Form Masuk (Login) Pengguna -->
+                <form id="userLoginForm" class="contact-form auth-form active">
+                    <div class="form-group">
+                        <label for="loginNickname">Nickname</label>
+                        <input type="text" id="loginNickname" placeholder="Nickname Anda" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-right-to-bracket"></i> Masuk</button>
+                </form>
+
+                <!-- Form Daftar (Register) Pengguna -->
+                <form id="userRegisterForm" class="contact-form auth-form">
+                    <div class="form-group">
+                        <label for="regNickname">Nickname</label>
+                        <input type="text" id="regNickname" placeholder="Buat nickname unik" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Minimal 4 karakter" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email (opsional)</label>
+                        <input type="email" id="regEmail" placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPhone">No. WhatsApp (opsional)</label>
+                        <input type="text" id="regPhone" placeholder="08xxxxxxxxxx">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-user-plus"></i> Daftar</button>
+                </form>
+
+                <p class="auth-hint">Akun Pengguna dipakai untuk memesan layanan &amp; dipantau oleh Admin sebagai data pelanggan.</p>
+            </div>
+
+            <!-- ===================== PANEL ADMIN ===================== -->
+            <div id="panelAdmin" class="role-panel">
+                <div class="terminal-box margin-top-1">
+                    <div class="terminal-bar">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="terminal-title">restricted-access.sh</span>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="command">> WARNING</p>
+                        <p class="response">Area ini khusus untuk Root Admin. Kredensial bersifat rahasia dan tidak boleh dibagikan atau digunakan oleh pengguna lain.</p>
+                    </div>
+                </div>
+
+                <form id="adminLoginForm" class="contact-form auth-form active margin-top-2">
+                    <div class="form-group">
+                        <label for="adminUsername">Username Admin</label>
+                        <input type="text" id="adminUsername" placeholder="Username" required autocomplete="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password Admin</label>
+                        <input type="password" id="adminPassword" placeholder="Password" required autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-danger btn-block"><i class="fas fa-shield-halved"></i> Masuk sebagai Admin</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Zil Mizuno. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./auth.js"></script>
+    <script src="./login-script.js"></script>
+</body>
+</html>
