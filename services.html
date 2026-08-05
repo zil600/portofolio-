@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan | Zil Mizuno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="./index.html" class="nav-logo">ZIL<span class="accent">_MIZUNO</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./services.html" class="nav-link active">Services</a>
+                <a href="./pricing.html" class="nav-link">Pricing</a>
+                <a href="./projects.html" class="nav-link">Projects</a>
+                <a href="./contact.html" class="nav-link">Contact</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-sun"></i></button>
+                <span id="navAccountArea" class="nav-account"></span>
+            </div>
+            <div class="hamburger" id="hamburgerMenu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-section reveal">
+        <h2 class="section-title">> LAYANAN <span class="accent">SAYA</span></h2>
+        <p class="section-subtitle">Solusi digital tangguh dengan proteksi keamanan siber berlapis.</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>Web Development</h3>
+                <p>Website responsif, cepat, SEO-friendly, dan modern disesuaikan dengan kebutuhan bisnis Anda.</p>
+                <a href="./contact.html?service=webdev" class="btn btn-secondary card-btn">Pesan Sekarang</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-user-shield"></i></div>
+                <h3>Penetration Testing</h3>
+                <p>Audit dan uji keamanan penetrasi pada sistem aplikasi web atau jaringan untuk menemukan celah kritis.</p>
+                <a href="./contact.html?service=pentest" class="btn btn-secondary card-btn">Pesan Sekarang</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-spider"></i></div>
+                <h3>Malware Analysis</h3>
+                <p>Analisis, investigasi, dan mitigasi serangan virus/malware yang menginfeksi server atau sistem kerja.</p>
+                <a href="./contact.html?service=malware" class="btn btn-secondary card-btn">Pesan Sekarang</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-comments-dollar"></i></div>
+                <h3>Security Consultation</h3>
+                <p>Konsultasi strategis arsitektur keamanan IT dan regulasi perlindungan data internal perusahaan.</p>
+                <a href="./contact.html?service=consult" class="btn btn-secondary card-btn">Pesan Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Zil Mizuno. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./auth.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>

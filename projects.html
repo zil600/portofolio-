@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyek | Zil Mizuno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <canvas id="matrixCanvas"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="./index.html" class="nav-logo">ZIL<span class="accent">_MIZUNO</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="./index.html" class="nav-link">Home</a>
+                <a href="./services.html" class="nav-link">Services</a>
+                <a href="./pricing.html" class="nav-link">Pricing</a>
+                <a href="./projects.html" class="nav-link active">Projects</a>
+                <a href="./contact.html" class="nav-link">Contact</a>
+                <button id="themeToggle" class="theme-btn"><i class="fas fa-sun"></i></button>
+                <span id="navAccountArea" class="nav-account"></span>
+            </div>
+            <div class="hamburger" id="hamburgerMenu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-section reveal">
+        <h2 class="section-title">> PORTFOLIO <span class="accent">PROYEK</span></h2>
+
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="web">Web Dev</button>
+            <button class="filter-btn" data-filter="cyber">Cybersecurity</button>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+            <div class="project-card cyber">
+                <div class="project-thumb-placeholder"><i class="fas fa-shield-virus"></i></div>
+                <div class="project-info">
+                    <span class="badge">Cybersecurity</span>
+                    <h3>E-Commerce Pentest</h3>
+                    <p>Audit total keamanan platform e-commerce dengan penemuan 3 bug kritikal IDOR.</p>
+                    <div class="tech-stacks">
+                        <span>Burp Suite</span> <span>OWASP</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-secondary btn-sm open-project" data-title="E-Commerce Pentest" data-desc="Melakukan uji penetrasi menyeluruh pada sistem web e-commerce skala besar. Berhasil memetakan eksploitasi IDOR dan celah SQL Injection sebelum dieksploitasi pihak tidak bertanggung jawab.">Detail</button>
+                        <button class="btn btn-danger btn-sm link-coming">Demo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card web">
+                <div class="project-thumb-placeholder"><i class="fas fa-store"></i></div>
+                <div class="project-info">
+                    <span class="badge">Web Dev</span>
+                    <h3>SaaS Landing Page</h3>
+                    <p>Landing page super responsif dengan performa tinggi dan animasi interaktif modern.</p>
+                    <div class="tech-stacks">
+                        <span>HTML5</span> <span>CSS Grid</span> <span>JS</span>
+                    </div>
+                    <div class="project-actions">
+                        <button class="btn btn-secondary btn-sm open-project" data-title="SaaS Landing Page" data-desc="Membangun website satu halaman yang dioptimalkan untuk konversi tinggi, struktur bersih, performa PageSpeed mencapai 98%.">Detail</button>
+                        <button class="btn btn-danger btn-sm link-coming">Demo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card web">
+                <div class="project-thumb-placeholder"><i class="fas fa-wallet"></i></div>
+                <div class="project-info"><span class="badge">Web Dev</span><h3>Fintech Dashboard</h3><p>Dashboard manajemen keuangan personal.</p><div class="tech-stacks"><span>JS</span><span>Chart.js</span></div><div class="project-actions"><button class="btn btn-secondary btn-sm open-project" data-title="Fintech Dashboard" data-desc="Aplikasi pencatatan keuangan real-time lokal.">Detail</button><button class="btn btn-danger btn-sm link-coming">Demo</button></div></div>
+            </div>
+            <div class="project-card cyber">
+                <div class="project-thumb-placeholder"><i class="fas fa-spider"></i></div>
+                <div class="project-info"><span class="badge">Cybersecurity</span><h3>Ransomware Decryptor</h3><p>Alat mitigasi dan analisis dekripsi malware.</p><div class="tech-stacks"><span>Python</span><span>Reverse Eng</span></div><div class="project-actions"><button class="btn btn-secondary btn-sm open-project" data-title="Ransomware Decryptor" data-desc="Analisis malware tiruan untuk pembelajaran penanganan insiden siber.">Detail</button><button class="btn btn-danger btn-sm link-coming">Code</button></div></div>
+            </div>
+            <div class="project-card web">
+                <div class="project-thumb-placeholder"><i class="fas fa-graduation-cap"></i></div>
+                <div class="project-info"><span class="badge">Web Dev</span><h3>LMS Platform</h3><p>Sistem manajemen pembelajaran online sekolah.</p><div class="tech-stacks"><span>HTML5</span><span>CSS</span></div><div class="project-actions"><button class="btn btn-secondary btn-sm open-project" data-title="LMS Platform" data-desc="Platform portal belajar interaktif dengan arsitektur UI ringkas.">Detail</button><button class="btn btn-danger btn-sm link-coming">Demo</button></div></div>
+            </div>
+            <div class="project-card cyber">
+                <div class="project-thumb-placeholder"><i class="fas fa-network-wired"></i></div>
+                <div class="project-info"><span class="badge">Cybersecurity</span><h3>Network Honeypot</h3><p>Sistem jebakan deteksi intrusi jaringan lokal.</p><div class="tech-stacks"><span>Linux Shell</span><span>Logs</span></div><div class="project-actions"><button class="btn btn-secondary btn-sm open-project" data-title="Network Honeypot" data-desc="Mendeteksi aktivitas port scanning asing dalam jaringan secara realtime.">Detail</button><button class="btn btn-danger btn-sm link-coming">Code</button></div></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeProjectModal">&times;</span>
+            <h3 id="modalProjectTitle" class="accent"></h3>
+            <p id="modalProjectDesc"></p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Zil Mizuno. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./auth.js"></script>
+    <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Zil Mizuno Operations</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style Khusus Admin (Self-Contained) -->
+    <link rel="stylesheet" href="./admin-style.css">
+    <link rel="stylesheet" href="./admin-extra.css">
+</head>
+<body>
+
+    <!-- Canvas Background Matrix Rain -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Topbar Navigation -->
+    <nav class="navbar admin-navbar">
+        <div class="nav-container">
+            <a href="./admin.html" class="nav-logo">ZIL<span class="accent">_ADMIN_C2</span></a>
+            <div class="nav-menu">
+                <span class="status-indicator"><i class="fas fa-signal"></i> SYSTEM SECURE</span>
+                <a href="./index.html" class="nav-link" target="_blank"><i class="fas fa-external-link-alt"></i> Lihat Website</a>
+                <button id="logoutBtn" class="btn btn-danger btn-sm"><i class="fas fa-power-off"></i> Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Main Layout Grid -->
+    <div class="admin-wrapper">
+
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="user-profile-summary">
+                <div class="avatar-icon"><i class="fas fa-user-ninja"></i></div>
+                <div class="user-info">
+                    <strong id="adminNameDisplay">Zil Mizuno</strong>
+                    <span class="role-badge">Root Admin</span>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-tab="overview"><i class="fas fa-chart-line"></i> Overview</li>
+                <li class="menu-item" data-tab="inbox"><i class="fas fa-inbox"></i> Pesan Masuk <span id="unreadCount" class="badge-count">0</span></li>
+                <li class="menu-item" data-tab="customers"><i class="fas fa-users"></i> Data Pelanggan</li>
+                <li class="menu-item" data-tab="transactions"><i class="fas fa-receipt"></i> Transaksi <span id="pendingCount" class="badge-count">0</span></li>
+                <li class="menu-item" data-tab="projects"><i class="fas fa-project-diagram"></i> Kelola Proyek</li>
+                <li class="menu-item" data-tab="pricing"><i class="fas fa-tags"></i> Edit Tarif</li>
+                <li class="menu-item" data-tab="codeeditor"><i class="fas fa-code"></i> Tulis Code</li>
+                <li class="menu-item" data-tab="terminal"><i class="fas fa-terminal"></i> Console C2</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-content">
+
+            <!-- TAB 1: OVERVIEW METRICS -->
+            <section id="overview" class="tab-panel active">
+                <h2 class="section-title">> OPERATIONS <span class="accent">OVERVIEW</span></h2>
+                
+                <div class="admin-stats-grid">
+                    <div class="admin-stat-card">
+                        <i class="fas fa-envelope stat-icon"></i>
+                        <div>
+                            <h3 id="statTotalInbox">0</h3>
+                            <p>Total Pesan Masuk</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-tasks stat-icon"></i>
+                        <div>
+                            <h3 id="statTotalProjects">6</h3>
+                            <p>Proyek Aktif</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-eye stat-icon"></i>
+                        <div>
+                            <h3 id="statTotalVisitors">0</h3>
+                            <p>Kunjungan Web</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-bug stat-icon"></i>
+                        <div>
+                            <h3>0 Celah</h3>
+                            <p>Status Keamanan: Aman</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-users stat-icon"></i>
+                        <div>
+                            <h3 id="statTotalCustomers">0</h3>
+                            <p>Total Pelanggan Terdaftar</p>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <i class="fas fa-receipt stat-icon"></i>
+                        <div>
+                            <h3 id="statTotalTransactions">0</h3>
+                            <p>Total Transaksi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="terminal-box margin-top-2">
+                    <div class="terminal-bar">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="terminal-title">live-system-logs.log</span>
+                    </div>
+                    <div class="terminal-body" id="systemLogs">
+                        <p class="command">[SYSTEM INITIALIZED] Engine C2 v2.4 siap digunakan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INBOX PESAN MASUK -->
+            <section id="inbox" class="tab-panel">
+                <h2 class="section-title">> INBOX <span class="accent">PESAN MASUK</span></h2>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>Subjek</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inboxTableBody">
+                            <!-- Diisi via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB: DATA PELANGGAN -->
+            <section id="customers" class="tab-panel">
+                <h2 class="section-title">> DATA <span class="accent">PELANGGAN</span></h2>
+                <p class="sub-footer margin-bottom-1">Daftar pengguna yang mendaftar lewat halaman Login &rarr; Pengguna.</p>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nickname</th>
+                                <th>Email</th>
+                                <th>No. WhatsApp</th>
+                                <th>Tanggal Daftar</th>
+                                <th>Jumlah Transaksi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <!-- Diisi via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB: TRANSAKSI / PESANAN -->
+            <section id="transactions" class="tab-panel">
+                <h2 class="section-title">> DATA <span class="accent">TRANSAKSI</span></h2>
+                <p class="sub-footer margin-bottom-1">Pesanan masuk dari Pengguna yang memilih paket di halaman Pricing.</p>
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Pelanggan</th>
+                                <th>Paket</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Catatan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTableBody">
+                            <!-- Diisi via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 3: KELOLA PROYEK -->
+            <section id="projects" class="tab-panel">
+                <div class="panel-header">
+                    <h2 class="section-title">> KELOLA <span class="accent">PROYEK</span></h2>
+                    <button id="addProjectBtn" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> Tambah Proyek</button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Judul Proyek</th>
+                                <th>Kategori</th>
+                                <th>Tech Stack</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody">
+                            <tr>
+                                <td>E-Commerce Pentest</td>
+                                <td><span class="badge">Cybersecurity</span></td>
+                                <td>Burp Suite, OWASP</td>
+                                <td><button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Hapus</button></td>
+                            </tr>
+                            <tr>
+                                <td>SaaS Landing Page</td>
+                                <td><span class="badge">Web Dev</span></td>
+                                <td>HTML5, CSS, JS</td>
+                                <td><button class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Hapus</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- TAB 4: EDIT TARIF -->
+            <section id="pricing" class="tab-panel">
+                <h2 class="section-title">> EDIT <span class="accent">TARIF & HARGA</span></h2>
+                <form id="pricingAdminForm" class="contact-form">
+                    <div class="form-group">
+                        <label>Pilih Paket yang Ingin Diubah</label>
+                        <select id="pricingSelectPackage">
+                            <option value="web-starter">Web Dev - Starter (Rp 2.500.000)</option>
+                            <option value="web-pro">Web Dev - Professional (Rp 7.500.000)</option>
+                            <option value="cyber-starter">Cybersecurity - Starter Pentest (Rp 5.000.000)</option>
+                            <option value="cyber-pro">Cybersecurity - Professional Audit (Rp 15.000.000)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Harga Baru (Text)</label>
+                        <input type="text" id="newPriceValue" placeholder="Misal: Rp 3.000.000" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Perubahan Tarif</button>
+                </form>
+            </section>
+
+            <!-- TAB: TULIS CODE (CODE EDITOR + LIVE PREVIEW) -->
+            <section id="codeeditor" class="tab-panel">
+                <div class="panel-header">
+                    <h2 class="section-title">> TULIS <span class="accent">CODE</span></h2>
+                    <div class="code-actions">
+                        <button id="runCodeBtn" class="btn btn-primary btn-sm"><i class="fas fa-play"></i> Jalankan</button>
+                        <button id="saveSnippetBtn" class="btn btn-secondary btn-sm"><i class="fas fa-floppy-disk"></i> Simpan</button>
+                        <button id="downloadSnippetBtn" class="btn btn-secondary btn-sm"><i class="fas fa-download"></i> Unduh .html</button>
+                        <button id="clearCodeBtn" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Bersihkan</button>
+                    </div>
+                </div>
+
+                <div class="code-editor-grid">
+                    <div class="code-editor-panels">
+                        <div class="code-panel">
+                            <label><i class="fab fa-html5"></i> HTML</label>
+                            <textarea id="codeHtml" class="code-textarea" spellcheck="false" placeholder="<h1>Halo Dunia</h1>"></textarea>
+                        </div>
+                        <div class="code-panel">
+                            <label><i class="fab fa-css3-alt"></i> CSS</label>
+                            <textarea id="codeCss" class="code-textarea" spellcheck="false" placeholder="h1 { color: #00ff41; }"></textarea>
+                        </div>
+                        <div class="code-panel">
+                            <label><i class="fab fa-js"></i> JavaScript</label>
+                            <textarea id="codeJs" class="code-textarea" spellcheck="false" placeholder="console.log('halo');"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="code-preview-wrap">
+                        <label><i class="fas fa-eye"></i> Live Preview</label>
+                        <iframe id="codePreviewFrame" class="code-preview-frame" title="Live Preview" sandbox="allow-scripts allow-modals"></iframe>
+                    </div>
+                </div>
+
+                <div class="margin-top-2">
+                    <h3 class="section-title" style="font-size:1.1rem;">> SNIPPET <span class="accent">TERSIMPAN</span></h3>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nama Snippet</th>
+                                    <th>Tanggal Simpan</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="snippetsTableBody">
+                                <!-- Diisi via JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: TERMINAL CONSOLE -->
+            <section id="terminal" class="tab-panel">
+                <h2 class="section-title">> INTERACTIVE <span class="accent">C2 CONSOLE</span></h2>
+                <div class="terminal-box">
+                    <div class="terminal-bar">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="terminal-title">zil-mizuno@root-c2:~#</span>
+                    </div>
+                    <div class="terminal-body" id="interactiveTerminal">
+                        <p class="command">Ketik 'help' untuk melihat daftar perintah shell admin yang tersedia.</p>
+                        <div id="terminalHistory"></div>
+                        <div class="terminal-input-row">
+                            <span class="accent">root@zil-mizuno:# </span>
+                            <input type="text" id="terminalInput" autofocus autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Detail Pesan -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeMsgModal">&times;</span>
+            <h3 class="accent" id="msgModalSender">Detail Pesan</h3>
+            <p id="msgModalMeta" class="sub-footer margin-bottom-1"></p>
+            <div class="terminal-box">
+                <div class="terminal-body" id="msgModalBody"></div>
+            </div>
+            <div class="margin-top-1 text-right">
+                <a id="replyEmailBtn" href="#" class="btn btn-secondary btn-sm"><i class="fas fa-reply"></i> Balas Email</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script JS Admin -->
+    <script src="./auth.js"></script>
+    <script src="./admin-script.js"></script>
+    <script src="./admin-extra.js"></script>
+</body>
+</html>
